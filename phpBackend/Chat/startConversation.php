@@ -1,0 +1,38 @@
+
+
+
+
+
+<?php
+header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Headers: Content-Type, Authorization");
+header("Access-Control-Allow-Methods: POST, OPTIONS");
+header("Content-Type: application/json");
+include("../api/db.php");
+
+$input = json_decode(file_get_contents("php://input"), true);
+
+$tenant_id = intval($input["tenant_id"] ?? 0);
+$landlord_id = intval($input["landlord_id"] ?? 0);
+
+if (!$tenant_id || !$landlord_id) {
+    echo json_encode(["success"=>false, "message"=>"Missing IDs"]);
+    exit;
+}
+
+$stmt = $conn->prepare("SELECT id FROM chat_conversations WHERE tenant_id=? AND landlord_id=? LIMIT 1");
+$stmt->bind_param("ii",$tenant_id,$landlord_id);
+$stmt->execute();
+$res = $stmt->get_result();
+
+if ($row = $res->fetch_assoc()) {
+    echo json_encode(["success"=>true,"conversation_id"=>$row["id"]]);
+    exit;
+}
+
+$stmt = $conn->prepare("INSERT INTO chat_conversations (tenant_id, landlord_id) VALUES (?,?)");
+$stmt->bind_param("ii",$tenant_id,$landlord_id);
+$stmt->execute();
+
+echo json_encode(["success"=>true, "conversation_id"=>$conn->insert_id]);
+?>

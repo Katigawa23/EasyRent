@@ -1,0 +1,78 @@
+Array
+(
+    [id] => 25
+    [user_id] => 1
+    [type] => Boarding House
+    [barangay] => sucat
+    [street] => Road 2
+    [house_no] => 15
+    [floor_unit] => 
+    [postal_code] => 1632
+    [amenities] => Array
+        (
+            [0] => WiFi
+        )
+
+    [title] => Mabaho
+    [description] => jkashdajksghlakjshakjgs
+    [price] => 6000.00
+    [rental_duration] => 6 months
+    [availability] => Array
+        (
+            [Monday] => Array
+                (
+                    [selected] => 1
+                    [start] => 16:41
+                    [end] => 16:41
+                )
+
+            [Tuesday] => Array
+                (
+                    [selected] => 
+                    [start] => 
+                    [end] => 
+                )
+
+            [Wednesday] => Array
+                (
+                    [selected] => 
+                    [start] => 
+                    [end] => 
+                )
+
+            [Thursday] => Array
+                (
+                    [selected] => 
+                    [start] => 
+                    [end] => 
+                )
+
+            [Friday] => Array
+                (
+                    [selected] => 
+                    [start] => 
+                    [end] => 
+                )
+
+            [Saturday] => Array
+                (
+                    [selected] => 
+                    [start] => 
+                    [end] => 
+                )
+
+            [Sunday] => Array
+                (
+                    [selected] => 
+                    [start] => 
+                    [end] => 
+                )
+
+        )
+
+    [images] => Array
+        (
+            [0] => http://localhost/THESIS_SYSTEM/phpBackend/uploads/user_1/1762677408_691052a0bda0e_battlefield.jpeg
+        )
+
+)
