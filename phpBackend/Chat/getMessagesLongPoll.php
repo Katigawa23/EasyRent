@@ -22,14 +22,16 @@ while (true) {
         exit;
     }
 
-    $stmt = $conn->prepare("
-        SELECT m.*, u.first_name, u.last_name
-        FROM chat_messages m
-        LEFT JOIN users u ON u.id = m.sender_id
-        WHERE m.conversation_id = ?
-        AND m.id > ?
-        ORDER BY m.id ASC
-    ");
+$stmt = $conn->prepare("
+    SELECT m.id, m.conversation_id, m.sender_id, m.message, m.created_at, m.seen, m.type,
+           u.first_name, u.last_name
+    FROM chat_messages m
+    LEFT JOIN users u ON u.id = m.sender_id
+    WHERE m.conversation_id = ?
+      AND m.id > ?
+    ORDER BY m.id ASC
+");
+
     $stmt->bind_param("ii", $conversation_id, $last_id);
     $stmt->execute();
     $res = $stmt->get_result();
@@ -37,14 +39,16 @@ while (true) {
     if ($res->num_rows > 0) {
         $messages = [];
         while ($row = $res->fetch_assoc()) {
-            $messages[] = [
-                "id" => $row["id"],
-                "sender_id" => $row["sender_id"],
-                "message" => $row["message"],
-                "created_at" => $row["created_at"],
-                "seen" => $row["seen"],
-                "sender_name" => $row["first_name"] . " " . $row["last_name"]
-            ];
+           $messages[] = [
+    "id" => $row["id"],
+    "sender_id" => $row["sender_id"],
+    "message" => $row["message"],
+    "created_at" => $row["created_at"],
+    "seen" => $row["seen"],
+    "type" => $row["type"], // <-- add this
+    "sender_name" => $row["first_name"] . " " . $row["last_name"]
+];
+
         }
 
         echo json_encode(["messages" => $messages]);

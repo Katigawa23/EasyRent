@@ -2,12 +2,13 @@
 header("Access-Control-Allow-Origin: *");
 header("Access-Control-Allow-Headers: Content-Type, Authorization");
 header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
+header("Content-Type: application/json");
 
 include("../api/db.php");
 
 $user_id = intval($_GET["user_id"] ?? 0);
 if (!$user_id) {
-    echo json_encode(["success"=>false,"message"=>"Missing user_id"]);
+    echo json_encode(["success" => false, "message" => "Missing user_id"]);
     exit;
 }
 
@@ -17,23 +18,34 @@ SELECT
     c.tenant_id,
     c.landlord_id,
 
-    -- Get the other participant
     CASE 
         WHEN c.tenant_id = ? THEN c.landlord_id
         ELSE c.tenant_id
     END AS other_id,
 
-    u.first_name, 
+    u.first_name,
     u.last_name,
     CONCAT(u.first_name, ' ', u.last_name) AS other_name,
     u.email,
 
-
-    -- last message
     m.message AS last_message,
-    m.created_at AS last_time
+    m.created_at AS last_time,
+
+    (
+        SELECT COUNT(*) 
+        FROM chat_messages cm 
+        WHERE cm.conversation_id = c.id 
+          AND cm.seen = 0 
+          AND cm.sender_id != ?
+    ) AS unread_count
 
 FROM chat_conversations c
+
+LEFT JOIN users u
+  ON u.id = CASE 
+                WHEN c.tenant_id = ? THEN c.landlord_id
+                ELSE c.tenant_id
+            END
 
 LEFT JOIN (
     SELECT conversation_id, message, created_at
@@ -45,26 +57,37 @@ LEFT JOIN (
     )
 ) m ON m.conversation_id = c.id
 
-LEFT JOIN users u 
-  ON u.id = CASE 
-                WHEN c.tenant_id = ? THEN c.landlord_id
-                ELSE c.tenant_id
-            END
+WHERE 
+    (c.tenant_id = ? AND c.deleted_by_tenant = 0)
+    OR 
+    (c.landlord_id = ? AND c.deleted_by_landlord = 0)
 
-WHERE c.tenant_id = ? OR c.landlord_id = ?
+
+-- 🔥 FIX: Remove duplicate conversations
+GROUP BY 
+    LEAST(c.tenant_id, c.landlord_id),
+    GREATEST(c.tenant_id, c.landlord_id)
+
 ORDER BY m.created_at DESC
 ";
 
 $stmt = $conn->prepare($sql);
-$stmt->bind_param("iiii", $user_id, $user_id, $user_id, $user_id);
+$stmt->bind_param("iiiii", 
+    $user_id, 
+    $user_id, 
+    $user_id, 
+    $user_id, 
+    $user_id
+);
 $stmt->execute();
 $res = $stmt->get_result();
 
-$convos = [];
-while ($row = $res->fetch_assoc()) $convos[] = $row;
+$conversations = [];
+while ($row = $res->fetch_assoc()) {
+    $conversations[] = $row;
+}
 
-// Update online heartbeat
+// update activity
 $conn->query("UPDATE users SET last_activity = NOW() WHERE id=$user_id");
 
-echo json_encode(["success" => true, "conversations" => $convos]);
-?>
+echo json_encode(["success" => true, "conversations" => $conversations]);

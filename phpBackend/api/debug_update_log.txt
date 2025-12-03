@@ -1,29 +1,31 @@
 Array
 (
-    [id] => 25
+    [id] => 2
     [user_id] => 1
-    [type] => Boarding House
+    [type] => Apartment
     [barangay] => sucat
     [street] => Road 2
     [house_no] => 15
-    [floor_unit] => 
+    [floor_unit] => 3rd Floore
     [postal_code] => 1632
     [amenities] => Array
         (
             [0] => WiFi
+            [1] => Parking
+            [2] => Pet friendly
         )
 
-    [title] => Mabaho
-    [description] => jkashdajksghlakjshakjgs
-    [price] => 6000.00
-    [rental_duration] => 6 months
+    [title] => Cozy Apartment In Sucat
+    [description] => sdf
+    [price] => 7000.00
+    [rental_duration] => 1 year more
     [availability] => Array
         (
             [Monday] => Array
                 (
                     [selected] => 1
-                    [start] => 16:41
-                    [end] => 16:41
+                    [start] => 09:00
+                    [end] => 15:00
                 )
 
             [Tuesday] => Array
@@ -72,7 +74,12 @@ Array
 
     [images] => Array
         (
-            [0] => http://localhost/THESIS_SYSTEM/phpBackend/uploads/user_1/1762677408_691052a0bda0e_battlefield.jpeg
+            [0] => http://localhost/THESIS_SYSTEM/phpBackend/uploads/user_1/1764594873_692d94b9cc164_8590119773.jpg
+            [1] => http://localhost/THESIS_SYSTEM/phpBackend/uploads/user_1/1764594873_692d94b9cc501_typical-house-in-the-philippines-CX7JWD.jpg
+            [2] => http://localhost/THESIS_SYSTEM/phpBackend/uploads/user_1/1764594873_692d94b9cc871_OIP (5).jpeg
+            [3] => http://localhost/THESIS_SYSTEM/phpBackend/uploads/user_1/1764594873_692d94b9ccba3_OIP (4).jpeg
+            [4] => http://localhost/THESIS_SYSTEM/phpBackend/uploads/user_1/1764594873_692d94b9ccebf_traditional-old-style-house-philippines-15977741.webp
+            [5] => http://localhost/THESIS_SYSTEM/phpBackend/uploads/user_1/1764594873_692d94b9cd1f9_61af58fa5a6bfacbe12d110a7f0bd4d9.jpg
         )
 
 )
